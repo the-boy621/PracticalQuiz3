@@ -1,157 +1,106 @@
 <!DOCTYPE html>
 <html>
-
 <head>
-  <title>Interactive Solar System - A-Frame Semester Project</title>
+  <title>Advanced Solar System</title>
   <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
-
-  <style>
-    #ui-controls {
-      position: absolute;
-      top: 20px;
-      left: 20px;
-      z-index: 1000;
-      background: rgba(0, 0, 0, 0.8);
-      padding: 15px;
-      border-radius: 10px;
-      color: white;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      border: 1px solid #444;
-    }
-
-    .btn {
-      padding: 8px 12px;
-      background: #007bff;
-      border: none;
-      color: white;
-      border-radius: 5px;
-      cursor: pointer;
-      margin-right: 5px;
-    }
-
-    .btn:hover {
-      background: #0056b3;
-    }
-  </style>
 </head>
 
 <body>
+<a-scene>
 
-  <div id="ui-controls">
-    <strong>Orbit Controls</strong><br><br>
-    <button class="btn" onclick="changeSpeed(2000)">Slower</button>
-    <button class="btn" onclick="changeSpeed(-2000)">Faster</button>
-    <p id="speedDisplay">Base Duration: 12000ms</p>
-  </div>
+  <!-- 🎮 Camera Controls -->
+  <a-entity position="0 10 35">
+    <a-camera wasd-controls look-controls></a-camera>
+  </a-entity>
 
-  <a-scene shadow="type: pcfsoft">
+  <!-- 💡 Lighting -->
+  <a-light type="ambient" intensity="0.6"></a-light>
+  <a-light type="point" position="0 1 0" intensity="2" color="#ffffff"></a-light>
 
-    <a-assets>
-      <img id="sun-tex" src="texture/2k_sun.jpg">
-      <img id="mercury-tex" src="texture/2k_mercury.jpg">
-      <img id="venus-tex" src="texture/2k_venus_surface.jpg">
-      <img id="venus-atmo" src="texture/2k_venus_atmosphere.jpg">
-      <img id="earth-tex" src="texture/2k_earth_daymap.jpg">
-      <img id="moon-tex" src="texture/2k_moon.jpg">
-      <img id="mars-tex" src="texture/2k_mars.jpg">
-      <img id="jupiter-tex" src="texture/2k_jupiter.jpg">
-      <img id="saturn-tex" src="texture/2k_saturn.jpg">
-      <img id="saturn-ring-tex" src="texture/2k_saturn_ring_alpha.png">
-      <img id="uranus-tex" src="texture/2k_uranus.jpg">
-      <img id="neptune-tex" src="texture/2k_neptune.jpg">
-      <img id="stars-tex" src="texture/2k_stars_milky_way.jpg">
-    </a-assets>
+  <!-- 🌌 Background -->
+  <a-sky src="texture/2k_stars_milky_way.jpg"></a-sky>
 
-    <a-sky src="#stars-tex"></a-sky>
+  <!-- ☀️ SUN (Glow Effect) -->
+  <a-sphere position="0 1 0" radius="2.5" src="texture/2k_sun.jpg"
+            animation="property: scale; to: 2.7 2.7 2.7; dir: alternate; loop: true; dur: 2000">
+  </a-sphere>
 
-    <a-sphere position="0 0 0" radius="5" src="#sun-tex" material="shader: flat"
-      animation="property: rotation; to: 0 360 0; loop: true; dur: 40000; easing: linear">
-    </a-sphere>
+  <!-- 🌀 ORBIT RINGS -->
+  <a-ring radius-inner="3.9" radius-outer="4.0" rotation="90 0 0" color="white"></a-ring>
+  <a-ring radius-inner="5.9" radius-outer="6.0" rotation="90 0 0" color="white"></a-ring>
+  <a-ring radius-inner="7.9" radius-outer="8.0" rotation="90 0 0" color="white"></a-ring>
+  <a-ring radius-inner="10.9" radius-outer="11.0" rotation="90 0 0" color="white"></a-ring>
+  <a-ring radius-inner="14.9" radius-outer="15.0" rotation="90 0 0" color="white"></a-ring>
+  <a-ring radius-inner="18.9" radius-outer="19.0" rotation="90 0 0" color="white"></a-ring>
+  <a-ring radius-inner="22.9" radius-outer="23.0" rotation="90 0 0" color="white"></a-ring>
+  <a-ring radius-inner="26.9" radius-outer="27.0" rotation="90 0 0" color="white"></a-ring>
 
-    <a-entity class="orbit-group" data-factor="0.4"
-      animation="property: rotation; to: 0 360 0; loop: true; easing: linear">
-      <a-sphere position="10 0 0" radius="0.4" src="#mercury-tex"></a-sphere>
+  <!-- ☿ MERCURY -->
+  <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 3000">
+    <a-sphere position="4 1 0" radius="0.3" src="texture/2k_mercury.jpg"></a-sphere>
+    <a-text value="Mercury" position="4 2 0" align="center" color="white"></a-text>
+  </a-entity>
+
+  <!-- ♀ VENUS -->
+  <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 5000">
+    <a-sphere position="6 1 0" radius="0.5" src="texture/2k_venus_surface.jpg"></a-sphere>
+    <a-text value="Venus" position="6 2 0" align="center" color="white"></a-text>
+  </a-entity>
+
+  <!-- 🌍 EARTH + 🌙 MOON -->
+  <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 8000">
+
+    <a-sphere position="8 1 0" radius="0.5" src="texture/2k_earth_daymap.jpg"></a-sphere>
+    <a-text value="Earth" position="8 2 0" align="center" color="white"></a-text>
+
+    <!-- Moon -->
+    <a-entity position="8 1 0"
+              animation="property: rotation; to: 0 360 0; loop: true; dur: 3000">
+      <a-sphere position="1 0 0" radius="0.15" src="texture/2k_moon.jpg"></a-sphere>
     </a-entity>
 
-    <a-entity class="orbit-group" data-factor="0.7"
-      animation="property: rotation; to: 0 360 0; loop: true; easing: linear">
-      <a-entity position="14 0 0">
-        <a-sphere radius="0.8" src="#venus-tex"></a-sphere>
-        <a-sphere radius="0.82" src="#venus-atmo" material="opacity: 0.4; transparent: true"></a-sphere>
-      </a-entity>
-    </a-entity>
+  </a-entity>
 
-    <a-entity class="orbit-group" data-factor="1.0"
-      animation="property: rotation; to: 0 360 0; loop: true; easing: linear">
-      <a-sphere position="19 0 0" radius="1" src="#earth-tex">
-        <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 3000; easing: linear">
-          <a-sphere position="2 0 0" radius="0.2" src="#moon-tex"></a-sphere>
-        </a-entity>
-      </a-sphere>
-    </a-entity>
+  <!-- 🔴 MARS -->
+  <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 10000">
+    <a-sphere position="11 1 0" radius="0.4" src="texture/2k_mars.jpg"></a-sphere>
+    <a-text value="Mars" position="11 2 0" align="center" color="white"></a-text>
+  </a-entity>
 
-    <a-entity class="orbit-group" data-factor="1.8"
-      animation="property: rotation; to: 0 360 0; loop: true; easing: linear">
-      <a-sphere position="25 0 0" radius="0.7" src="#mars-tex"></a-sphere>
-    </a-entity>
+  <!-- 🟤 JUPITER -->
+  <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 15000">
+    <a-sphere position="15 1 0" radius="1" src="texture/2k_jupiter.jpg"></a-sphere>
+    <a-text value="Jupiter" position="15 3 0" align="center" color="white"></a-text>
+  </a-entity>
 
-    <a-entity class="orbit-group" data-factor="3.0"
-      animation="property: rotation; to: 0 360 0; loop: true; easing: linear">
-      <a-sphere position="34 0 0" radius="2.5" src="#jupiter-tex"></a-sphere>
-    </a-entity>
+  <!-- 🪐 SATURN -->
+  <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 18000">
 
-    <a-entity class="orbit-group" data-factor="4.5"
-      animation="property: rotation; to: 0 360 0; loop: true; easing: linear">
-      <a-entity position="45 0 0">
-        <a-sphere radius="2.2" src="#saturn-tex"></a-sphere>
-        <a-ring src="#saturn-ring-tex" radius-inner="2.8" radius-outer="5" rotation="-80 0 0"
-          material="transparent: true; side: double"></a-ring>
-      </a-entity>
-    </a-entity>
+    <a-sphere position="19 1 0" radius="0.9" src="texture/2k_saturn.jpg"></a-sphere>
+    <a-text value="Saturn" position="19 3 0" align="center" color="white"></a-text>
 
-    <a-entity class="orbit-group" data-factor="6.0"
-      animation="property: rotation; to: 0 360 0; loop: true; easing: linear">
-      <a-entity position="56 0 0">
-        <a-sphere radius="1.6" src="#uranus-tex"></a-sphere>
-        <a-ring color="#add8e6" radius-inner="2" radius-outer="2.8" rotation="0 0 90"
-          material="opacity: 0.4; transparent: true; side: double"></a-ring>
-      </a-entity>
-    </a-entity>
+    <a-ring position="19 1 0"
+            rotation="90 0 0"
+            radius-inner="1.2"
+            radius-outer="1.8"
+            src="texture/2k_saturn_ring_alpha.png"
+            material="side: double; transparent: true;">
+    </a-ring>
 
-    <a-entity class="orbit-group" data-factor="8.0"
-      animation="property: rotation; to: 0 360 0; loop: true; easing: linear">
-      <a-sphere position="66 0 0" radius="1.6" src="#neptune-tex"></a-sphere>
-    </a-entity>
+  </a-entity>
 
-    <a-light type="point" intensity="3" position="0 0 0"></a-light>
-    <a-light type="ambient" color="#222"></a-light>
+  <!-- 🔵 URANUS -->
+  <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 22000">
+    <a-sphere position="23 1 0" radius="0.7" src="texture/2k_uranus.jpg"></a-sphere>
+    <a-text value="Uranus" position="23 2.5 0" align="center" color="white"></a-text>
+  </a-entity>
 
-    <a-entity position="0 30 80" rotation="-25 0 0">
-      <a-camera></a-camera>
-    </a-entity>
+  <!-- 🔷 NEPTUNE -->
+  <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 25000">
+    <a-sphere position="27 1 0" radius="0.7" src="texture/2k_neptune.jpg"></a-sphere>
+    <a-text value="Neptune" position="27 2.5 0" align="center" color="white"></a-text>
+  </a-entity>
 
-  </a-scene>
-
-  <script>
-    let baseDur = 12000; // Base speed for Earth
-
-    function updateSpeeds() {
-      const orbits = document.querySelectorAll('.orbit-group');
-      orbits.forEach(orbit => {
-        const factor = parseFloat(orbit.getAttribute('data-factor'));
-        orbit.setAttribute('animation', 'dur', baseDur * factor);
-      });
-      document.getElementById('speedDisplay').innerText = "Base Duration: " + baseDur + "ms";
-    }
-
-    function changeSpeed(amount) {
-      baseDur = Math.max(2000, baseDur + amount); // Prevent speed from becoming 0
-      updateSpeeds();
-    }
-
-    // Initialize speeds on load
-    window.onload = updateSpeeds;
-  </script>
+</a-scene>
 </body>
-
 </html>
