@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Advanced Solar System</title>
+  <title>Solar System</title>
   <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
 </head>
 
@@ -18,7 +18,7 @@
   <a-light type="point" position="0 1 0" intensity="2" color="#ffffff"></a-light>
 
   <!-- 🌌 Background -->
-  <a-sky src="texture/2k_stars_milky_way.jpg"></a-sky>
+  <a-sky src="2k_stars_milky_way.jpg"></a-sky>
 
   <!-- ☀️ SUN (Glow Effect) -->
   <a-sphere position="0 1 0" radius="2.5" src="texture/2k_sun.jpg"
@@ -37,46 +37,46 @@
 
   <!-- ☿ MERCURY -->
   <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 3000">
-    <a-sphere position="4 1 0" radius="0.3" src="texture/2k_mercury.jpg"></a-sphere>
+    <a-sphere position="4 1 0" radius="0.3" src="2k_mercury.jpg"></a-sphere>
     <a-text value="Mercury" position="4 2 0" align="center" color="white"></a-text>
   </a-entity>
 
   <!-- ♀ VENUS -->
   <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 5000">
-    <a-sphere position="6 1 0" radius="0.5" src="texture/2k_venus_surface.jpg"></a-sphere>
+    <a-sphere position="6 1 0" radius="0.5" src="2k_venus_surface.jpg"></a-sphere>
     <a-text value="Venus" position="6 2 0" align="center" color="white"></a-text>
   </a-entity>
 
   <!-- 🌍 EARTH + 🌙 MOON -->
   <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 8000">
 
-    <a-sphere position="8 1 0" radius="0.5" src="texture/2k_earth_daymap.jpg"></a-sphere>
+    <a-sphere position="8 1 0" radius="0.5" src="2k_earth_daymap.jpg"></a-sphere>
     <a-text value="Earth" position="8 2 0" align="center" color="white"></a-text>
 
     <!-- Moon -->
     <a-entity position="8 1 0"
               animation="property: rotation; to: 0 360 0; loop: true; dur: 3000">
-      <a-sphere position="1 0 0" radius="0.15" src="texture/2k_moon.jpg"></a-sphere>
+      <a-sphere position="1 0 0" radius="0.15" src="2k_moon.jpg"></a-sphere>
     </a-entity>
 
   </a-entity>
 
   <!-- 🔴 MARS -->
   <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 10000">
-    <a-sphere position="11 1 0" radius="0.4" src="texture/2k_mars.jpg"></a-sphere>
+    <a-sphere position="11 1 0" radius="0.4" src="2k_mars.jpg"></a-sphere>
     <a-text value="Mars" position="11 2 0" align="center" color="white"></a-text>
   </a-entity>
 
   <!-- 🟤 JUPITER -->
   <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 15000">
-    <a-sphere position="15 1 0" radius="1" src="texture/2k_jupiter.jpg"></a-sphere>
+    <a-sphere position="15 1 0" radius="1" src="2k_jupiter.jpg"></a-sphere>
     <a-text value="Jupiter" position="15 3 0" align="center" color="white"></a-text>
   </a-entity>
 
   <!-- 🪐 SATURN -->
   <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 18000">
 
-    <a-sphere position="19 1 0" radius="0.9" src="texture/2k_saturn.jpg"></a-sphere>
+    <a-sphere position="19 1 0" radius="0.9" src="2k_saturn.jpg"></a-sphere>
     <a-text value="Saturn" position="19 3 0" align="center" color="white"></a-text>
 
     <a-ring position="19 1 0"
@@ -91,13 +91,13 @@
 
   <!-- 🔵 URANUS -->
   <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 22000">
-    <a-sphere position="23 1 0" radius="0.7" src="texture/2k_uranus.jpg"></a-sphere>
+    <a-sphere position="23 1 0" radius="0.7" src="2k_uranus.jpg"></a-sphere>
     <a-text value="Uranus" position="23 2.5 0" align="center" color="white"></a-text>
   </a-entity>
 
   <!-- 🔷 NEPTUNE -->
   <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 25000">
-    <a-sphere position="27 1 0" radius="0.7" src="texture/2k_neptune.jpg"></a-sphere>
+    <a-sphere position="27 1 0" radius="0.7" src="2k_neptune.jpg"></a-sphere>
     <a-text value="Neptune" position="27 2.5 0" align="center" color="white"></a-text>
   </a-entity>
 
